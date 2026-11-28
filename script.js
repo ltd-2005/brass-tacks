@@ -443,6 +443,42 @@
     }
   });
 
+  /* ---------- customer reviews: filter + rating summary ---------- */
+  safe('reviews', () => {
+    const stubs = $$('#stubs .stub'), btns = $$('.rfilter__b');
+    const avgEl = $('#rAvg'), starsEl = $('#rStars'), countEl = $('#rCount'), bars = $$('#rBars li');
+    const over = $('#tallyOver'), under = $('#tallyUnder');
+    if (!stubs.length || !avgEl) return;
+    const summarize = (list) => {
+      const n = list.length;
+      const avg = n ? list.reduce((a, s) => a + Number(s.dataset.stars), 0) / n : 0;
+      avgEl.textContent = avg.toFixed(1);
+      starsEl.style.setProperty('--pct', (avg / 5 * 100).toFixed(0) + '%');
+      starsEl.setAttribute('aria-label', `${avg.toFixed(1)} out of 5 stars`);
+      countEl.textContent = n;
+      bars.forEach((li) => {
+        const c = list.filter((s) => Number(s.dataset.stars) === Number(li.dataset.star)).length;
+        li.querySelector('s').style.width = (n ? c / n * 100 : 0) + '%';
+        li.querySelector('em').textContent = c;
+      });
+      let o = 0, u = 0;
+      list.forEach((s) => { const d = $('.stub__nums', s); const diff = Number(d.dataset.p) - Number(d.dataset.q); if (diff > 0) o += diff; else u -= diff; });
+      over.textContent = money(o); under.textContent = money(u);
+    };
+    btns.forEach((b) => b.addEventListener('click', () => {
+      const kind = b.dataset.kind, shown = [];
+      btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      stubs.forEach((s) => {
+        const on = kind === 'all' || s.dataset.kind === kind;
+        s.hidden = !on;
+        if (on) { shown.push(s); s.classList.add('in'); replay(s, 'pop'); }
+      });
+      const sc = $('#stubs'); if (sc.scrollLeft) sc.scrollLeft = 0;
+      summarize(shown);
+    }));
+    summarize(stubs);
+  });
+
   /* ---------- stamps + signature ---------- */
   safe('stamps', () => {
     const stamps = $$('.stamp'), lic = $('#license'), sig = $('.sig__path');
@@ -692,6 +728,39 @@
     };
   })();
   safe('pipe', () => Pipe.init());
+
+  /* ---------- faucet: the stream stops on the top edge of the letters below it ---------- */
+  safe('faucet', () => {
+    const faucet = $('#faucet'), stream = $('.stream', faucet), spans = $$('#footName span');
+    if (!faucet || !stream || !spans.length) return;
+    const ctx = document.createElement('canvas').getContext('2d');
+    const place = () => {
+      const sr = stream.getBoundingClientRect();
+      if (!sr.width) return;
+      const x = sr.left + sr.width / 2, top = sr.top;
+      let best = null;
+      spans.forEach((sp) => {
+        const range = document.createRange();
+        range.selectNodeContents(sp);
+        const r = range.getBoundingClientRect(); // the text itself, not the whole block
+        if (x < r.left || x > r.right) return;
+        const cs = getComputedStyle(sp);
+        ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+        const m = ctx.measureText(sp.textContent.toUpperCase());
+        // the range box is the font's ascent + descent; the capitals start lower than that
+        const capTop = m.fontBoundingBoxAscent ? r.top + (m.fontBoundingBoxAscent - m.actualBoundingBoxAscent) : r.top + r.height * .14;
+        if (capTop > top + 4 && (best === null || capTop < best)) best = capTop;
+      });
+      if (best !== null) faucet.style.setProperty('--fall', Math.round(best - top) + 'px');
+    };
+    let t = 0;
+    const later = () => { clearTimeout(t); t = setTimeout(place, 80); };
+    place();
+    addEventListener('resize', later);
+    addEventListener('load', later);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
+    if ('ResizeObserver' in window) new ResizeObserver(later).observe($('#foot'));
+  });
 
   /* ---------- Daybook scrolling: smooth wheel, section jumps, scroll spy ----------
      Ported from Đạt's Daybook app (smooth-scroll.ts + scroll-spy.ts) to plain JavaScript.

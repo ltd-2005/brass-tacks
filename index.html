@@ -336,65 +336,146 @@
   <div class="wrap">
     <div class="reviews__head">
       <div>
-        <p class="joint-tag joint-tag--light"><span class="joint-tag__n">04</span>Reviews</p>
+        <p class="joint-tag joint-tag--light"><span class="joint-tag__n">04</span>Customer reviews</p>
         <h2 class="h2" id="reviews-title">Quoted vs. paid. Read the stubs.</h2>
+        <p class="body-l reviews__lede">Every review shows the price written on the ticket and what the customer actually paid. Homes, buildings and plants, all from the same crew.</p>
       </div>
-      <div class="tally" data-reveal>
-        <span><b class="tnum" id="tallyN">6</b> tickets</span>
-        <span><b class="tnum">$0</b> over quote</span>
-        <span><b class="tnum" id="tallyUnder">$100</b> under</span>
+      <div class="rsum" data-reveal aria-live="polite">
+        <div class="rsum__score">
+          <b class="tnum" id="rAvg">4.8</b>
+          <span class="starbar" id="rStars" style="--pct:97%" role="img" aria-label="4.8 out of 5 stars">★★★★★</span>
+          <small><span class="tnum" id="rCount">12</span> reviews</small>
+        </div>
+        <ul class="rsum__bars" id="rBars" aria-label="How the stars break down">
+            <li data-star="5"><span>5★</span><i><s style="width:83%"></s></i><em class="tnum">10</em></li>
+            <li data-star="4"><span>4★</span><i><s style="width:17%"></s></i><em class="tnum">2</em></li>
+            <li data-star="3"><span>3★</span><i><s style="width:0%"></s></i><em class="tnum">0</em></li>
+            <li data-star="2"><span>2★</span><i><s style="width:0%"></s></i><em class="tnum">0</em></li>
+            <li data-star="1"><span>1★</span><i><s style="width:0%"></s></i><em class="tnum">0</em></li>
+        </ul>
+        <div class="rsum__money">
+          <span><b class="tnum" id="tallyOver">$0</b> over quote</span>
+          <span><b class="tnum" id="tallyUnder">$190</b> under quote</span>
+        </div>
       </div>
     </div>
+    <div class="rfilter" role="group" aria-label="Show reviews from">
+      <button type="button" class="chip rfilter__b" data-kind="all" aria-pressed="true">All <span class="tnum">12</span></button>
+      <button type="button" class="chip rfilter__b" data-kind="home" aria-pressed="false">Homes <span class="tnum">7</span></button>
+      <button type="button" class="chip rfilter__b" data-kind="building" aria-pressed="false">Buildings <span class="tnum">3</span></button>
+      <button type="button" class="chip rfilter__b" data-kind="industrial" aria-pressed="false">Plants <span class="tnum">2</span></button>
+    </div>
     <div class="stubs" id="stubs">
-      <article class="stub" style="--tilt:-3deg" data-reveal>
+      <article class="stub" style="--tilt:-3deg" data-kind="home" data-stars="5" data-reveal>
         <header class="stub__top"><span>Ticket 4417</span><span>Larkhill</span></header>
+        <p class="stub__stars" role="img" aria-label="5 out of 5 stars">★★★★★<span class="off"></span></p>
         <h3 class="stub__job">Burst pipe, 2:40 a.m.</h3>
         <blockquote>“Picked up on the second ring. The van was outside in 24 minutes, and the price on the ticket was the price on the card.”</blockquote>
         <p class="stub__who">Marisol T., homeowner</p>
         <div class="stub__nums" data-q="412" data-p="412"><div><small>Quoted</small><b class="tnum">$412</b></div><div><small>Paid</small><b class="tnum">$412</b></div></div>
         <span class="stub__stamp">Matched</span>
       </article>
-      <article class="stub" style="--tilt:2.2deg" data-reveal>
+      <article class="stub" style="--tilt:2.2deg" data-kind="building" data-stars="5" data-reveal>
         <header class="stub__top"><span>Ticket 4430</span><span>Northgate</span></header>
+        <p class="stub__stars" role="img" aria-label="5 out of 5 stars">★★★★★<span class="off"></span></p>
         <h3 class="stub__job">Main sewer backup, 24 units</h3>
         <blockquote>“Came in under the ticket because the second cleanout turned out to be fine. I have never had a contractor hand money back.”</blockquote>
         <p class="stub__who">Ana P., property manager</p>
         <div class="stub__nums" data-q="1340" data-p="1265"><div><small>Quoted</small><b class="tnum">$1,340</b></div><div><small>Paid</small><b class="tnum">$1,265</b></div></div>
         <span class="stub__stamp stub__stamp--under">Paid less</span>
       </article>
-      <article class="stub" style="--tilt:-1.4deg" data-reveal>
+      <article class="stub" style="--tilt:-1.4deg" data-kind="home" data-stars="5" data-reveal>
         <header class="stub__top"><span>Ticket 4452</span><span>Old Quay</span></header>
+        <p class="stub__stars" role="img" aria-label="5 out of 5 stars">★★★★★<span class="off"></span></p>
         <h3 class="stub__job">Water heater replacement</h3>
         <blockquote>“They hauled the old tank out and left the closet cleaner than they found it. Hot water by dinner.”</blockquote>
         <p class="stub__who">Dev R., homeowner</p>
         <div class="stub__nums" data-q="1980" data-p="1980"><div><small>Quoted</small><b class="tnum">$1,980</b></div><div><small>Paid</small><b class="tnum">$1,980</b></div></div>
         <span class="stub__stamp">Matched</span>
       </article>
-      <article class="stub" style="--tilt:3deg" data-reveal>
+      <article class="stub" style="--tilt:3deg" data-kind="home" data-stars="5" data-reveal>
         <header class="stub__top"><span>Ticket 4461</span><span>Ferry Point</span></header>
+        <p class="stub__stars" role="img" aria-label="5 out of 5 stars">★★★★★<span class="off"></span></p>
         <h3 class="stub__job">Kitchen drain, Sunday night</h3>
         <blockquote>“Night rate was on the website, so no surprise there. Then it took less time than they said, and the bill dropped.”</blockquote>
         <p class="stub__who">Priya S., renter</p>
         <div class="stub__nums" data-q="239" data-p="214"><div><small>Quoted</small><b class="tnum">$239</b></div><div><small>Paid</small><b class="tnum">$214</b></div></div>
         <span class="stub__stamp stub__stamp--under">Paid less</span>
       </article>
-      <article class="stub" style="--tilt:-2.4deg" data-reveal>
+      <article class="stub" style="--tilt:-2.4deg" data-kind="home" data-stars="5" data-reveal>
         <header class="stub__top"><span>Ticket 4478</span><span>Cedar Flats</span></header>
+        <p class="stub__stars" role="img" aria-label="5 out of 5 stars">★★★★★<span class="off"></span></p>
         <h3 class="stub__job">Running toilet</h3>
         <blockquote>“Fifteen-minute fix and they didn’t stretch it into an hour. Showed me which part to watch next time.”</blockquote>
         <p class="stub__who">Gary O., homeowner</p>
         <div class="stub__nums" data-q="129" data-p="129"><div><small>Quoted</small><b class="tnum">$129</b></div><div><small>Paid</small><b class="tnum">$129</b></div></div>
         <span class="stub__stamp">Matched</span>
       </article>
-      <article class="stub" style="--tilt:1.6deg" data-reveal>
+      <article class="stub" style="--tilt:1.6deg" data-kind="industrial" data-stars="5" data-reveal>
         <header class="stub__top"><span>Ticket 4490</span><span>Saltmarsh</span></header>
+        <p class="stub__stars" role="img" aria-label="5 out of 5 stars">★★★★★<span class="off"></span></p>
         <h3 class="stub__job">Process line leak, bottling plant</h3>
         <blockquote>“Crew isolated the line, swapped the section and pressure-tested it. We were running again before the shift change.”</blockquote>
         <p class="stub__who">Ken W., plant supervisor</p>
         <div class="stub__nums" data-q="2860" data-p="2860"><div><small>Quoted</small><b class="tnum">$2,860</b></div><div><small>Paid</small><b class="tnum">$2,860</b></div></div>
         <span class="stub__stamp">Matched</span>
       </article>
+      <article class="stub" style="--tilt:2.6deg" data-kind="home" data-stars="4" data-reveal>
+        <header class="stub__top"><span>Ticket 4503</span><span>Brindle Heights</span></header>
+        <p class="stub__stars" role="img" aria-label="4 out of 5 stars">★★★★<span class="off">★</span></p>
+        <h3 class="stub__job">Frozen line in a cold snap</h3>
+        <blockquote>“Showed up at the late end of the window, but they thawed it with no torch near the wall and wrapped the whole run.”</blockquote>
+        <p class="stub__who">Tomás V., homeowner</p>
+        <div class="stub__nums" data-q="340" data-p="340"><div><small>Quoted</small><b class="tnum">$340</b></div><div><small>Paid</small><b class="tnum">$340</b></div></div>
+        <span class="stub__stamp">Matched</span>
+      </article>
+      <article class="stub" style="--tilt:-2deg" data-kind="building" data-stars="5" data-reveal>
+        <header class="stub__top"><span>Ticket 4511</span><span>Hollins Park</span></header>
+        <p class="stub__stars" role="img" aria-label="5 out of 5 stars">★★★★★<span class="off"></span></p>
+        <h3 class="stub__job">Backflow test, three devices</h3>
+        <blockquote>“Tested all three and filed the paperwork with the city the same afternoon. Our inspector had nothing to add.”</blockquote>
+        <p class="stub__who">Lena M., facilities manager</p>
+        <div class="stub__nums" data-q="285" data-p="285"><div><small>Quoted</small><b class="tnum">$285</b></div><div><small>Paid</small><b class="tnum">$285</b></div></div>
+        <span class="stub__stamp">Matched</span>
+      </article>
+      <article class="stub" style="--tilt:1.2deg" data-kind="home" data-stars="5" data-reveal>
+        <header class="stub__top"><span>Ticket 4520</span><span>Old Quay</span></header>
+        <p class="stub__stars" role="img" aria-label="5 out of 5 stars">★★★★★<span class="off"></span></p>
+        <h3 class="stub__job">Water heater won’t light</h3>
+        <blockquote>“A worn thermocouple. They quoted a range on the phone, then the job landed at the low end.”</blockquote>
+        <p class="stub__who">Hana K., renter</p>
+        <div class="stub__nums" data-q="229" data-p="189"><div><small>Quoted</small><b class="tnum">$229</b></div><div><small>Paid</small><b class="tnum">$189</b></div></div>
+        <span class="stub__stamp stub__stamp--under">Paid less</span>
+      </article>
+      <article class="stub" style="--tilt:-1.8deg" data-kind="industrial" data-stars="5" data-reveal>
+        <header class="stub__top"><span>Ticket 4534</span><span>Saltmarsh</span></header>
+        <p class="stub__stars" role="img" aria-label="5 out of 5 stars">★★★★★<span class="off"></span></p>
+        <h3 class="stub__job">Boiler feed line, planned shutdown</h3>
+        <blockquote>“They walked the site a week ahead, brought every fitting they needed and finished inside our six-hour window.”</blockquote>
+        <p class="stub__who">Marcus D., maintenance lead</p>
+        <div class="stub__nums" data-q="4120" data-p="4120"><div><small>Quoted</small><b class="tnum">$4,120</b></div><div><small>Paid</small><b class="tnum">$4,120</b></div></div>
+        <span class="stub__stamp">Matched</span>
+      </article>
+      <article class="stub" style="--tilt:2.4deg" data-kind="building" data-stars="4" data-reveal>
+        <header class="stub__top"><span>Ticket 4547</span><span>Northgate</span></header>
+        <p class="stub__stars" role="img" aria-label="4 out of 5 stars">★★★★<span class="off">★</span></p>
+        <h3 class="stub__job">Riser leak, fourth floor</h3>
+        <blockquote>“Hidden in a chase wall, so it ran past the window. They took the $50 off before I could even mention it.”</blockquote>
+        <p class="stub__who">Sam R., building superintendent</p>
+        <div class="stub__nums" data-q="860" data-p="810"><div><small>Quoted</small><b class="tnum">$860</b></div><div><small>Paid</small><b class="tnum">$810</b></div></div>
+        <span class="stub__stamp stub__stamp--under">Paid less</span>
+      </article>
+      <article class="stub" style="--tilt:-2.8deg" data-kind="home" data-stars="5" data-reveal>
+        <header class="stub__top"><span>Ticket 4552</span><span>Larkhill</span></header>
+        <p class="stub__stars" role="img" aria-label="5 out of 5 stars">★★★★★<span class="off"></span></p>
+        <h3 class="stub__job">Sump pump during a storm</h3>
+        <blockquote>“Basement was filling fast. New pump in, tested with a bucket fill, and they mopped up before they left.”</blockquote>
+        <p class="stub__who">Joy A., homeowner</p>
+        <div class="stub__nums" data-q="529" data-p="529"><div><small>Quoted</small><b class="tnum">$529</b></div><div><small>Paid</small><b class="tnum">$529</b></div></div>
+        <span class="stub__stamp">Matched</span>
+      </article>
     </div>
+    <p class="reviews__fine">Brass Tacks is a made-up business, so these reviews are made up too.</p>
   </div>
 </section>
 
