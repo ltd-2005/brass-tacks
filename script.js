@@ -70,6 +70,17 @@
     on(f) { this.subs.push(f); }
   };
 
+  /* ---------- headline: stop clipping once the slide-up intro is done ---------- */
+  safe('headline', () => {
+    $$('.hero .line').forEach((line) => {
+      const open = () => line.classList.add('is-open');
+      const inner = line.querySelector('.line__in');
+      if (calm || !inner) { open(); return; }
+      inner.addEventListener('animationend', open, { once: true });
+      setTimeout(open, 2000); // safety net if the animation never reports back
+    });
+  });
+
   /* ---------- status bar + clock ---------- */
   safe('status', () => {
     const clock = $('#clock'), boardClock = $('#boardClock'), crew = $('#crew'), eta = $('#avgEta');
