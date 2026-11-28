@@ -185,11 +185,9 @@ ol, ul { padding: 0; list-style: none; }
 .hero {
   position: relative; overflow: hidden;
   background-color: var(--lime);
-  background-image:
-    radial-gradient(circle at center, rgba(20, 20, 20, .28) 0 3.2px, transparent 3.8px),
-    radial-gradient(circle at center, rgba(255, 255, 255, .45) 0 3.6px, transparent 4.2px);
-  background-size: 30px 30px, 30px 30px;
-  background-position: 0 0, 1px 1.5px;
+  /* same small, faint dot grid as the service-area section, so the words stay easy to read */
+  background-image: radial-gradient(rgba(20, 20, 20, .14) 1.3px, transparent 1.6px);
+  background-size: 22px 22px;
   padding-bottom: clamp(56px, 8vw, 104px);
 }
 .hero__in { position: relative; z-index: 2; }
@@ -260,7 +258,7 @@ html.js .line:not(.is-open) { overflow: hidden; }
 .board__head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 2px dashed rgba(255, 246, 234, .25); }
 .board__title { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; font-size: 12px; }
 .board__clock { font-family: var(--display); font-size: 20px; letter-spacing: .02em; color: var(--brass); }
-.board__cols, .brow { display: grid; grid-template-columns: 38px minmax(0, 1fr) minmax(0, 1fr) 106px; gap: 10px; align-items: center; }
+.board__cols, .brow { display: grid; grid-template-columns: 38px minmax(0, 1fr) minmax(0, 1fr) 120px; gap: 10px; align-items: center; }
 .board__cols { padding: 10px 4px 6px; font-size: 10.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: rgba(255, 246, 234, .55); }
 .board__rows { position: relative; }
 .brow {
@@ -977,7 +975,7 @@ html.js .hero .slab__digits span:nth-child(8) { animation-delay: 1.3s; }
   .foot__cols { grid-template-columns: minmax(0, 1fr); }
   .slab__num { flex-direction: column; gap: .02em; }
   .slab__area { margin-top: .2em; font-size: .26em; }
-  .board__cols, .brow { grid-template-columns: 32px minmax(0, 1fr) 96px; }
+  .board__cols, .brow { grid-template-columns: 32px minmax(0, 1fr) 116px; }
   .brow__job, .board__cols span:nth-child(3) { display: none; }
   .tool--plunger { top: 74px; right: -4px; }
   .tool--plunger .tool__art { width: 46px; }
