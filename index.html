@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brass Tacks Plumbing</title>
+<meta name="description" content="Brass Tacks Plumbing Co. fixes burst pipes, blocked drains, water heaters and sewer backups across Kettle Bay, 24 hours a day, with the price in writing before any work starts.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 66'%3E%3Cpath d='M27 40h10l-3 15-2 4-2-4z' fill='%23E2A72E' stroke='%23141414' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M32 3l16.5 9.5v19L32 41 15.5 31.5v-19z' fill='%23E2A72E' stroke='%23141414' stroke-width='3' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='22' r='8.5' fill='%232236C4' stroke='%23141414' stroke-width='3'/%3E%3Cpath d='M32 16c-2.6 3.4-3.6 5.2-3.6 6.6a3.6 3.6 0 0 0 7.2 0c0-1.4-1-3.2-3.6-6.6z' fill='%233CD3E6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<!-- BODY-START -->
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Shared drawings -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-logo" viewBox="0 0 64 66">
+      <path d="M27 40h10l-3 15-2 4-2-4z" fill="#E2A72E" stroke="#141414" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M32 3l16.5 9.5v19L32 41 15.5 31.5v-19z" fill="#E2A72E" stroke="#141414" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M21 14.5l11-6.3" stroke="#F7D27C" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <circle cx="32" cy="22" r="8.5" fill="#2236C4" stroke="#141414" stroke-width="3"/>
+      <path d="M32 16c-2.6 3.4-3.6 5.2-3.6 6.6a3.6 3.6 0 0 0 7.2 0c0-1.4-1-3.2-3.6-6.6z" fill="#3CD3E6"/>
+      <path d="M32 60.5c-1.6 2-2.2 3-2.2 3.8a2.2 2.2 0 0 0 4.4 0c0-.8-.6-1.8-2.2-3.8z" fill="#3CD3E6" stroke="#141414" stroke-width="1.6"/>
+    </symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24">
+      <path d="M6.6 2.8l3 .4 1.3 4.3-2.1 1.6a12.5 12.5 0 0 0 6.1 6.1l1.6-2.1 4.3 1.3.4 3c.1.9-.6 1.8-1.5 1.9C11 20 4 13 3.7 4.3c0-.9.9-1.6 1.9-1.5z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24">
+      <path d="M8.5 4.5h7l1.6 2.5H21v12.5H3V7h3.9z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+      <circle cx="12" cy="13" r="3.6" fill="none" stroke="currentColor" stroke-width="2.4"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="square"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4.6" fill="currentColor"/>
+      <g stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 1.8v2.6M12 19.6v2.6M1.8 12h2.6M19.6 12h2.6M4.8 4.8l1.8 1.8M17.4 17.4l1.8 1.8M4.8 19.2l1.8-1.8M17.4 6.6l1.8-1.8"/></g>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M20 14.6A8.6 8.6 0 0 1 9.4 4a8.6 8.6 0 1 0 10.6 10.6z" fill="currentColor"/>
+    </symbol>
+    <filter id="f-rough" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.3 1.6" result="m"/>
+      <feComposite in="SourceGraphic" in2="m" operator="in"/>
+    </filter>
+  </defs>
+</svg>
+
+<!-- The brass pipe that runs the length of the page (drawn by script.js) -->
+<svg class="pipe" id="pipe" aria-hidden="true" focusable="false"></svg>
+
+<!-- ============ STATUS BAR ============ -->
+<div class="status" id="status" role="region" aria-label="Live status">
+  <div class="status__in">
+    <span class="st st--open"><i class="pulse" aria-hidden="true"></i>Open now <span class="st__soft">· 24/7</span></span>
+    <span class="st-cycle" id="stCycle">
+      <span class="st is-on"><b>Local time</b> <span id="clock" class="tnum">--:--</span></span>
+      <span class="st"><b>Crew on duty</b> <span id="crew" class="tnum">7 vans</span></span>
+      <span class="st"><b>Avg arrival</b> <span id="avgEta" class="tnum">27 min</span></span>
+    </span>
+    <a class="st-call" href="tel:+15555550142"><svg aria-hidden="true"><use href="#i-phone"/></svg><span>555-0142</span></a>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="tools" aria-hidden="true">
+    <div class="tool tool--wrench" data-swing="1.2">
+      <span class="peg"></span>
+      <svg viewBox="0 0 70 230" class="tool__art">
+        <path d="M24 70h22v140c0 7-5 12-11 12s-11-5-11-12z" fill="#2236C4" stroke="#141414" stroke-width="3.5"/>
+        <path d="M30 86v112" stroke="#5368E8" stroke-width="4" stroke-linecap="round"/>
+        <path d="M9 12h52v26H43v10h18v24H9z" fill="#d9d4c8" stroke="#141414" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M9 38h26" stroke="#141414" stroke-width="3"/>
+        <g stroke="#141414" stroke-width="2.5"><path d="M18 52h18M18 58h18M18 64h18"/></g>
+        <circle cx="35" cy="212" r="5" fill="#FFF6EA" stroke="#141414" stroke-width="3"/>
+      </svg>
+    </div>
+    <div class="tool tool--plunger" data-swing="0.8">
+      <span class="peg"></span>
+      <svg viewBox="0 0 90 240" class="tool__art">
+        <rect x="38" y="8" width="14" height="160" rx="5" fill="#E2A72E" stroke="#141414" stroke-width="3.5"/>
+        <path d="M42 20v136" stroke="#F7D27C" stroke-width="3" stroke-linecap="round"/>
+        <path d="M8 228c0-38 16-62 37-62s37 24 37 62z" fill="#FF5A36" stroke="#141414" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M22 210c3-18 10-30 20-34" stroke="#FFB19F" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <rect x="4" y="224" width="82" height="10" rx="3" fill="#141414"/>
+      </svg>
+    </div>
+    <div class="tool tool--elbow" data-swing="1.6">
+      <span class="peg"></span>
+      <svg viewBox="0 0 120 120" class="tool__art">
+        <path d="M18 14h32v48a8 8 0 0 0 8 8h48v32H58c-22 0-40-18-40-40z" fill="#E2A72E" stroke="#141414" stroke-width="3.5" stroke-linejoin="round"/>
+        <rect x="12" y="6" width="44" height="14" fill="#C68B1C" stroke="#141414" stroke-width="3.5"/>
+        <rect x="100" y="64" width="14" height="44" fill="#C68B1C" stroke="#141414" stroke-width="3.5"/>
+        <path d="M27 24v34c0 12 8 22 20 24" stroke="#F7D27C" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="tool tool--tape" data-swing="1">
+      <span class="peg"></span>
+      <svg viewBox="0 0 110 110" class="tool__art">
+        <rect x="6" y="10" width="86" height="86" rx="18" fill="#FFF6EA" stroke="#141414" stroke-width="3.5"/>
+        <circle cx="49" cy="53" r="22" fill="#C9F04A" stroke="#141414" stroke-width="3.5"/>
+        <circle cx="49" cy="53" r="6" fill="#141414"/>
+        <path d="M92 80h14v12H84" fill="#E2A72E" stroke="#141414" stroke-width="3" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="wrap hero__in">
+    <nav class="topnav" aria-label="Main">
+      <a class="logo" href="#top" aria-label="Brass Tacks Plumbing Co., back to top">
+        <svg class="logo__mark" aria-hidden="true"><use href="#i-logo"/></svg>
+        <span class="logo__words"><span class="logo__name">Brass Tacks</span><span class="logo__sub">Plumbing Co.<span class="logo__city"> · Kettle Bay</span></span></span>
+      </a>
+      <ul class="navlinks">
+        <li><a href="#prices">Prices</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#area">Area</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#promise">Promise</a></li>
+      </ul>
+      <a class="btn btn--ink btn--sm" href="#quote">Get a price</a>
+    </nav>
+
+    <p class="label label--chip hero__eyebrow" data-intro="0">Emergency plumbing · All of Kettle Bay · 24/7</p>
+    <h1 class="hero__h1" id="hero-title">
+      <span class="line"><span class="line__in" data-intro="1">Burst at 3 a.m.?</span></span>
+      <span class="line"><span class="line__in" data-intro="2">We pick up at <mark class="hl">3:01.</mark></span></span>
+    </h1>
+    <div class="hero__grid">
+      <div class="hero__copy">
+        <p class="lede" data-intro="3">Burst pipes, blocked drains, dead water heaters and sewer backups, fixed day and night by licensed plumbers. You get the price on a paper ticket before anyone picks up a wrench.</p>
+        <div class="hero__ctas" data-intro="4">
+          <a class="btn btn--tomato btn--lg" href="tel:+15555550142"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call 555-0142</a>
+          <a class="btn btn--paper btn--lg" href="#quote"><svg aria-hidden="true"><use href="#i-camera"/></svg>Send a photo for a price</a>
+        </div>
+        <div class="whois" data-intro="5">
+          <span class="whois__label">Who needs us?</span>
+          <div class="whois__btns">
+            <button type="button" class="chip" data-client="home">A home</button>
+            <button type="button" class="chip" data-client="building">A building</button>
+            <button type="button" class="chip" data-client="industrial">A plant or warehouse</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="board" aria-label="Dispatch board" data-intro="3">
+        <div class="board__head">
+          <span class="board__title"><i class="pulse pulse--lime" aria-hidden="true"></i>Dispatch board</span>
+          <span class="board__clock tnum" id="boardClock">--:--</span>
+        </div>
+        <div class="board__cols" aria-hidden="true"><span>Van</span><span>Area</span><span>Job</span><span>Status</span></div>
+        <ol class="board__rows" id="boardRows" aria-live="off">
+          <li class="brow"><span class="brow__van">04</span><span class="brow__area">Larkhill</span><span class="brow__job">Burst pipe</span><span class="brow__st st-road">En route 12m</span></li>
+          <li class="brow"><span class="brow__van">01</span><span class="brow__area">Old Quay</span><span class="brow__job">Water heater</span><span class="brow__st st-site">On site</span></li>
+          <li class="brow"><span class="brow__van">07</span><span class="brow__area">Northgate</span><span class="brow__job">Sewer backup</span><span class="brow__st st-road">En route 21m</span></li>
+          <li class="brow"><span class="brow__van">03</span><span class="brow__area">Cedar Flats</span><span class="brow__job">Clogged drain</span><span class="brow__st st-done">Fixed</span></li>
+          <li class="brow"><span class="brow__van">05</span><span class="brow__area">Ferry Point</span><span class="brow__job">Leaking valve</span><span class="brow__st st-site">On site</span></li>
+        </ol>
+        <div class="board__foot">
+          <span>Vans out <b class="tnum" id="vansOut">5</b></span>
+          <span>Next free van <b class="tnum" id="nextFree">8 min</b></span>
+        </div>
+      </aside>
+    </div>
+
+    <div class="slab" id="slab" data-intro="6">
+      <div class="slab__top">
+        <span class="label label--light">One number · Every hour · A plumber answers</span>
+        <button type="button" class="copy" data-copy="(555) 555-0142">Copy number</button>
+      </div>
+      <a class="slab__num" href="tel:+15555550142" aria-label="Call (555) 555-0142">
+        <span class="slab__area" aria-hidden="true">(555)</span>
+        <span class="slab__digits" aria-hidden="true"><span>5</span><span>5</span><span>5</span><span class="sep">-</span><span>0</span><span>1</span><span>4</span><span>2</span></span>
+      </a>
+      <span class="slab__flange slab__flange--l" aria-hidden="true"></span>
+      <span class="slab__flange slab__flange--r" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>
+
+<!-- caution tape -->
+<div class="tape" aria-hidden="true">
+  <div class="tape__band">
+    <div class="tape__track">
+      <span>Price in writing</span><i></i><span>On time or $50 off</span><i></i><span>1-year labor warranty</span><i></i><span>No trip fee on our map</span><i></i><span>Licensed MP-20417</span><i></i>
+      <span>Price in writing</span><i></i><span>On time or $50 off</span><i></i><span>1-year labor warranty</span><i></i><span>No trip fee on our map</span><i></i><span>Licensed MP-20417</span><i></i>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PRICES ============ -->
+<section class="sec prices" id="prices" data-seam="1" aria-labelledby="prices-title">
+  <div class="wrap prices__grid">
+    <div class="prices__intro">
+      <p class="joint-tag"><span class="joint-tag__n">01</span>Price board</p>
+      <h2 class="h2" id="prices-title">Prices on the wall. Not in our heads.</h2>
+      <p class="body-l">These are the ranges for the jobs we do most. Your exact price depends on what we find, and we write it on your ticket before we start. Nights and weekends cost more because the crew is out of bed. Flip the switch to see both.</p>
+
+      <div class="rate" role="group" aria-label="Show prices for">
+        <button type="button" class="rate__opt" data-rate="day" aria-pressed="true">
+          <svg aria-hidden="true"><use href="#i-sun"/></svg><span>Weekdays<small>Mon–Fri, 7 a.m.–6 p.m.</small></span>
+        </button>
+        <button type="button" class="rate__opt" data-rate="night" aria-pressed="false">
+          <svg aria-hidden="true"><use href="#i-moon"/></svg><span>Nights &amp; weekends<small>6 p.m.–7 a.m., Sat &amp; Sun</small></span>
+        </button>
+        <span class="rate__knob" aria-hidden="true"></span>
+      </div>
+      <p class="rate-note" id="rateNote" aria-live="polite">Showing weekday prices.</p>
+
+      <ul class="ticks">
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Trip, labor and standard parts are in the price</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Price written on your ticket before we start</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>No trip fee anywhere on our map</li>
+      </ul>
+    </div>
+
+    <div class="pboard" data-reveal>
+      <div class="pboard__head" aria-hidden="true">
+        <span>#</span><span>The job</span><span>Time on site</span><span id="pbRateLabel">Weekday price</span>
+      </div>
+      <ol class="pboard__rows" id="priceRows">
+        <li class="pr" data-day="119,219" data-night="159,289"><span class="pr__i">01</span><span class="pr__job"><b>Clogged sink, tub or shower drain</b><small>Cleared, flushed and tested</small></span><span class="pr__time">30–60 min</span><span class="pr__price"><span class="n">$119</span><span class="d">–</span><span class="n">$219</span></span></li>
+        <li class="pr" data-day="99,199" data-night="139,259"><span class="pr__i">02</span><span class="pr__job"><b>Toilet repair</b><small>Running, rocking, leaking or blocked</small></span><span class="pr__time">30–60 min</span><span class="pr__price"><span class="n">$99</span><span class="d">–</span><span class="n">$199</span></span></li>
+        <li class="pr" data-day="139,289" data-night="189,369"><span class="pr__i">03</span><span class="pr__job"><b>Faucet or shut-off valve replacement</b><small>Your fixture or one of ours</small></span><span class="pr__time">45–90 min</span><span class="pr__price"><span class="n">$139</span><span class="d">–</span><span class="n">$289</span></span></li>
+        <li class="pr" data-day="149,349" data-night="199,449"><span class="pr__i">04</span><span class="pr__job"><b>Leaking pipe or fitting repair</b><small>Copper, PEX or PVC, under 6 feet</small></span><span class="pr__time">1–2 hr</span><span class="pr__price"><span class="n">$149</span><span class="d">–</span><span class="n">$349</span></span></li>
+        <li class="pr pr--hot" data-day="289,689" data-night="379,879"><span class="pr__i">05</span><span class="pr__job"><b>Burst pipe emergency repair</b><small>Water off, pipe fixed, line pressure-tested</small></span><span class="pr__time">1–3 hr</span><span class="pr__price"><span class="n">$289</span><span class="d">–</span><span class="n">$689</span></span></li>
+        <li class="pr" data-day="249,449" data-night="329,589"><span class="pr__i">06</span><span class="pr__job"><b>Main sewer line backup</b><small>Cleared from the cleanout to the street</small></span><span class="pr__time">1–2 hr</span><span class="pr__price"><span class="n">$249</span><span class="d">–</span><span class="n">$449</span></span></li>
+        <li class="pr" data-day="189,329" data-night="249,419"><span class="pr__i">07</span><span class="pr__job"><b>Sewer camera inspection</b><small>You keep the video</small></span><span class="pr__time">45–90 min</span><span class="pr__price"><span class="n">$189</span><span class="d">–</span><span class="n">$329</span></span></li>
+        <li class="pr" data-day="179,469" data-night="239,599"><span class="pr__i">08</span><span class="pr__job"><b>Water heater repair</b><small>Gas or electric, tank or tankless</small></span><span class="pr__time">1–2 hr</span><span class="pr__price"><span class="n">$179</span><span class="d">–</span><span class="n">$469</span></span></li>
+        <li class="pr" data-day="1590,2390" data-night="1890,2790"><span class="pr__i">09</span><span class="pr__job"><b>Water heater replacement</b><small>40–50 gallon tank, haul-away included</small></span><span class="pr__time">3–5 hr</span><span class="pr__price"><span class="n">$1,590</span><span class="d">–</span><span class="n">$2,390</span></span></li>
+        <li class="pr" data-day="489,889" data-night="629,1089"><span class="pr__i">10</span><span class="pr__job"><b>Sump pump replacement</b><small>Pump, check valve and a test fill</small></span><span class="pr__time">2–3 hr</span><span class="pr__price"><span class="n">$489</span><span class="d">–</span><span class="n">$889</span></span></li>
+      </ol>
+      <p class="pboard__foot"><b>Running a building or a plant?</b> Backflow testing, riser and stack work, boiler piping and maintenance plans are priced per site after a free walk-through.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STEPS ============ -->
+<section class="sec steps" id="how" data-seam="2" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="steps__head">
+      <p class="joint-tag joint-tag--light"><span class="joint-tag__n">02</span>How it works</p>
+      <h2 class="h2" id="how-title">Three steps. There is no step four.</h2>
+    </div>
+    <ol class="stairs">
+      <li class="stair" data-reveal>
+        <span class="stair__num" aria-hidden="true">1</span>
+        <span class="stair__time">About 2 minutes</span>
+        <h3>Call, or send a photo</h3>
+        <p>A plumber answers, not a call center. Send a photo of the leak and we can often price the job before the van leaves the shop.</p>
+      </li>
+      <li class="stair" data-reveal>
+        <span class="stair__num" aria-hidden="true">2</span>
+        <span class="stair__time">Before any work</span>
+        <h3>Get the price in writing</h3>
+        <p>We look, then write the price on a paper ticket. You say yes and we start. If you say no, the visit costs you nothing.</p>
+      </li>
+      <li class="stair" data-reveal>
+        <span class="stair__num" aria-hidden="true">3</span>
+        <span class="stair__time">Same visit, most jobs</span>
+        <h3>Fixed, tested, swept up</h3>
+        <p>We run the water twice, clean up, take the old parts away, and the labor is covered for a full year.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ SERVICE AREA MAP ============ -->
+<section class="sec area" id="area" data-seam="3" aria-labelledby="area-title">
+  <div class="wrap">
+    <div class="area__head">
+      <p class="joint-tag"><span class="joint-tag__n">03</span>Service area</p>
+      <h2 class="h2" id="area-title">Tap your neighborhood. Watch the van leave.</h2>
+      <p class="body-l">Eight neighborhoods, one shop on Foundry Row, and no trip fee anywhere on this map. Pick yours to see how long the drive takes.</p>
+    </div>
+    <div class="area__grid">
+      <div class="mapcard" data-reveal>
+        <div class="mapscroll" id="mapScroll">
+        <svg id="map" class="map" viewBox="0 0 900 600" role="group" aria-label="Drawn map of Kettle Bay with our shop and the eight neighborhoods we cover">
+          <defs>
+            <pattern id="p-water" width="26" height="14" patternUnits="userSpaceOnUse">
+              <path d="M0 9c4-4 9-4 13 0s9 4 13 0" fill="none" stroke="#7FE3EF" stroke-width="2"/>
+            </pattern>
+            <pattern id="p-marsh" width="16" height="16" patternUnits="userSpaceOnUse">
+              <path d="M3 13v-6M8 13v-9M13 13v-5" stroke="#141414" stroke-width="1.6"/>
+            </pattern>
+            <pattern id="p-grid" width="30" height="30" patternUnits="userSpaceOnUse">
+              <path d="M30 0H0v30" fill="none" stroke="#EADFCB" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="900" height="600" fill="#FFF6EA"/>
+          <rect width="900" height="600" fill="url(#p-grid)"/>
+          <g id="mapBase"></g>
+          <g id="mapRoute"></g>
+          <g id="mapPins"></g>
+        </svg>
+        </div>
+        <div class="mapcard__legend" aria-hidden="true">
+          <span><i class="lg lg--shop"></i>Our shop</span>
+          <span><i class="lg lg--pin"></i>Neighborhood</span>
+          <span><i class="lg lg--route"></i>Today's route</span>
+        </div>
+      </div>
+
+      <div class="area__side">
+        <div class="ticket" id="arrTicket" aria-live="polite">
+          <div class="ticket__head"><span>Arrival ticket</span><span class="tnum" id="tkNo">No. 0418</span></div>
+          <div class="ticket__to"><small>From our shop at 40 Foundry Row to</small><b id="tkTown">Larkhill</b></div>
+          <dl class="ticket__rows">
+            <div><dt>Drive</dt><dd class="tnum" id="tkMi">3.6 mi</dd></div>
+            <div class="tk-rate" data-rate="day"><dt>Weekday arrival</dt><dd class="tnum" id="tkDay">20–30 min</dd></div>
+            <div class="tk-rate" data-rate="night"><dt>Night &amp; weekend arrival</dt><dd class="tnum" id="tkNight">25–35 min</dd></div>
+            <div><dt>Van on this run</dt><dd class="tnum" id="tkVan">Van 03</dd></div>
+            <div><dt>Trip fee</dt><dd class="tnum">$0</dd></div>
+          </dl>
+          <p class="ticket__fine">Late past the window on this ticket? $50 comes off your bill.</p>
+          <div class="ticket__bar" aria-hidden="true"></div>
+        </div>
+        <div class="towns" id="towns" role="group" aria-label="Choose a neighborhood"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section class="sec reviews" id="reviews" data-seam="4" aria-labelledby="reviews-title">
+  <div class="wrap">
+    <div class="reviews__head">
+      <div>
+        <p class="joint-tag joint-tag--light"><span class="joint-tag__n">04</span>Reviews</p>
+        <h2 class="h2" id="reviews-title">Quoted vs. paid. Read the stubs.</h2>
+      </div>
+      <div class="tally" data-reveal>
+        <span><b class="tnum" id="tallyN">6</b> tickets</span>
+        <span><b class="tnum">$0</b> over quote</span>
+        <span><b class="tnum" id="tallyUnder">$100</b> under</span>
+      </div>
+    </div>
+    <div class="stubs" id="stubs">
+      <article class="stub" style="--tilt:-3deg" data-reveal>
+        <header class="stub__top"><span>Ticket 4417</span><span>Larkhill</span></header>
+        <h3 class="stub__job">Burst pipe, 2:40 a.m.</h3>
+        <blockquote>“Picked up on the second ring. The van was outside in 24 minutes, and the price on the ticket was the price on the card.”</blockquote>
+        <p class="stub__who">Marisol T., homeowner</p>
+        <div class="stub__nums" data-q="412" data-p="412"><div><small>Quoted</small><b class="tnum">$412</b></div><div><small>Paid</small><b class="tnum">$412</b></div></div>
+        <span class="stub__stamp">Matched</span>
+      </article>
+      <article class="stub" style="--tilt:2.2deg" data-reveal>
+        <header class="stub__top"><span>Ticket 4430</span><span>Northgate</span></header>
+        <h3 class="stub__job">Main sewer backup, 24 units</h3>
+        <blockquote>“Came in under the ticket because the second cleanout turned out to be fine. I have never had a contractor hand money back.”</blockquote>
+        <p class="stub__who">Ana P., property manager</p>
+        <div class="stub__nums" data-q="1340" data-p="1265"><div><small>Quoted</small><b class="tnum">$1,340</b></div><div><small>Paid</small><b class="tnum">$1,265</b></div></div>
+        <span class="stub__stamp stub__stamp--under">Paid less</span>
+      </article>
+      <article class="stub" style="--tilt:-1.4deg" data-reveal>
+        <header class="stub__top"><span>Ticket 4452</span><span>Old Quay</span></header>
+        <h3 class="stub__job">Water heater replacement</h3>
+        <blockquote>“They hauled the old tank out and left the closet cleaner than they found it. Hot water by dinner.”</blockquote>
+        <p class="stub__who">Dev R., homeowner</p>
+        <div class="stub__nums" data-q="1980" data-p="1980"><div><small>Quoted</small><b class="tnum">$1,980</b></div><div><small>Paid</small><b class="tnum">$1,980</b></div></div>
+        <span class="stub__stamp">Matched</span>
+      </article>
+      <article class="stub" style="--tilt:3deg" data-reveal>
+        <header class="stub__top"><span>Ticket 4461</span><span>Ferry Point</span></header>
+        <h3 class="stub__job">Kitchen drain, Sunday night</h3>
+        <blockquote>“Night rate was on the website, so no surprise there. Then it took less time than they said, and the bill dropped.”</blockquote>
+        <p class="stub__who">Priya S., renter</p>
+        <div class="stub__nums" data-q="239" data-p="214"><div><small>Quoted</small><b class="tnum">$239</b></div><div><small>Paid</small><b class="tnum">$214</b></div></div>
+        <span class="stub__stamp stub__stamp--under">Paid less</span>
+      </article>
+      <article class="stub" style="--tilt:-2.4deg" data-reveal>
+        <header class="stub__top"><span>Ticket 4478</span><span>Cedar Flats</span></header>
+        <h3 class="stub__job">Running toilet</h3>
+        <blockquote>“Fifteen-minute fix and they didn’t stretch it into an hour. Showed me which part to watch next time.”</blockquote>
+        <p class="stub__who">Gary O., homeowner</p>
+        <div class="stub__nums" data-q="129" data-p="129"><div><small>Quoted</small><b class="tnum">$129</b></div><div><small>Paid</small><b class="tnum">$129</b></div></div>
+        <span class="stub__stamp">Matched</span>
+      </article>
+      <article class="stub" style="--tilt:1.6deg" data-reveal>
+        <header class="stub__top"><span>Ticket 4490</span><span>Saltmarsh</span></header>
+        <h3 class="stub__job">Process line leak, bottling plant</h3>
+        <blockquote>“Crew isolated the line, swapped the section and pressure-tested it. We were running again before the shift change.”</blockquote>
+        <p class="stub__who">Ken W., plant supervisor</p>
+        <div class="stub__nums" data-q="2860" data-p="2860"><div><small>Quoted</small><b class="tnum">$2,860</b></div><div><small>Paid</small><b class="tnum">$2,860</b></div></div>
+        <span class="stub__stamp">Matched</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GUARANTEES + LICENSE ============ -->
+<section class="sec promise" id="promise" data-seam="5" aria-labelledby="promise-title">
+  <div class="wrap">
+    <div class="promise__head">
+      <p class="joint-tag"><span class="joint-tag__n">05</span>Our promise</p>
+      <h2 class="h2" id="promise-title">Four promises. Stamped, not whispered.</h2>
+    </div>
+    <div class="promise__grid">
+      <div class="stamps" id="stamps">
+        <div class="pcard">
+          <div class="stamp" style="--r:-8deg"><span class="stamp__ring">Brass Tacks · Rule 1 ·</span><b>Price in<br>writing</b></div>
+          <h3>Price first, wrench second.</h3>
+          <p>Your price goes on a paper ticket before any work starts. If the job changes, we stop and write a new ticket. You sign both.</p>
+        </div>
+        <div class="pcard">
+          <div class="stamp stamp--rect" style="--r:6deg"><b>On time<br>or $50 off</b></div>
+          <h3>We watch the clock too.</h3>
+          <p>Every ticket has an arrival window. If we miss it, $50 comes off the bill. You don't have to ask or fill in a form.</p>
+        </div>
+        <div class="pcard">
+          <div class="stamp" style="--r:10deg"><span class="stamp__ring">Brass Tacks · Rule 3 ·</span><b>1-year<br>labor</b></div>
+          <h3>A fix that stays fixed.</h3>
+          <p>If our repair fails within a year, we come back and redo it for free. Parts keep their maker's warranty on top.</p>
+        </div>
+        <div class="pcard">
+          <div class="stamp stamp--rect" style="--r:-5deg"><b>Clean<br>site</b></div>
+          <h3>You'll barely know we came.</h3>
+          <p>Boot covers on, drop cloths down, old parts hauled away. The only sign we were there is that the water stopped.</p>
+        </div>
+      </div>
+
+      <aside class="license" id="license" aria-label="License and insurance">
+        <div class="license__sheet">
+          <p class="license__board">Kettle Bay Board of Plumbing Examiners</p>
+          <h3 class="license__title">Certificate of License</h3>
+          <p class="license__holder">Issued to <b>Brass Tacks Plumbing Co.</b><br>40 Foundry Row, Kettle Bay</p>
+          <dl class="license__rows">
+            <div><dt>Master plumber license</dt><dd class="tnum">MP-20417</dd></div>
+            <div><dt>Gas fitting permit</dt><dd class="tnum">GF-08832</dd></div>
+            <div><dt>Backflow tester cert.</dt><dd class="tnum">BT-1190</dd></div>
+            <div><dt>Liability insurance</dt><dd class="tnum">$2,000,000</dd></div>
+            <div><dt>Workers' comp</dt><dd>Active</dd></div>
+            <div><dt>In business since</dt><dd class="tnum">2012</dd></div>
+          </dl>
+          <div class="license__sign">
+            <svg class="sig" viewBox="0 0 320 90" aria-hidden="true">
+              <path class="sig__path" d="M14 62c10-26 22-44 30-44 9 0 3 22-10 36 16-10 24-8 18 4 10-8 18-12 20-4 1 6-6 8-6 2 2-8 14-10 18-2 3 7 10 4 15-4 3 8 9 8 14 0-4 14 4 14 12 0 4-8 2-14-2-8M150 60c4-22 12-38 22-38 8 0-2 30-14 38 16-14 34-12 30 2-2 6-10 6-8 0 4-10 16-8 16 0 0 8 8 6 12-2 2-6 8-36 12-40-6 18-10 34-8 44 2 6 8 2 12-4 4 6 10 4 14-4-4 12 4 12 10 2 4-8 0-12-4-8 8-2 16 2 24-2 8-4 14-8 22-8"/>
+              <path class="sig__line" d="M8 78h304"/>
+            </svg>
+            <p>Rosa Delgado, owner &amp; master plumber</p>
+          </div>
+          <div class="seal" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><path d="M60 4l9 11 14-5 4 14 14 1-1 14 13 6-6 13 9 11-11 9 4 14-14 3-1 14-14-2-6 13-12-8-12 8-6-13-14 2-1-14-14-3 4-14-11-9 9-11-6-13 13-6-1-14 14-1 4-14 14 5z" fill="#E2A72E" stroke="#141414" stroke-width="3"/><circle cx="60" cy="60" r="34" fill="none" stroke="#141414" stroke-width="2.5" stroke-dasharray="3 4"/><text x="60" y="56" text-anchor="middle">LICENSED</text><text x="60" y="72" text-anchor="middle">&amp; INSURED</text></svg>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="sec contact" id="quote" data-seam="6" aria-labelledby="quote-title">
+  <div class="wrap">
+    <p class="joint-tag"><span class="joint-tag__n">06</span>Get a price</p>
+    <div class="contact__grid">
+      <div class="callpanel" data-reveal>
+        <h2 class="h2" id="quote-title">Water on the floor? Call.</h2>
+        <a class="callpanel__num tnum" href="tel:+15555550142"><small>(555)</small>555-0142</a>
+        <p>A licensed plumber answers, day or night. We'll tell you how to shut the water off while the van is on its way.</p>
+        <ul class="callpanel__list">
+          <li><b>Hours</b><span>24 hours, every day of the year</span></li>
+          <li><b>Text a photo</b><span>Same number, any time</span></li>
+          <li><b>Shop</b><span>40 Foundry Row, Kettle Bay</span></li>
+          <li><b>Right now</b><span id="cpNow">Next free van in 8 min</span></li>
+        </ul>
+        <button type="button" class="btn btn--lime copy" data-copy="(555) 555-0142">Copy the number</button>
+      </div>
+
+      <div class="qwrap" data-reveal>
+        <form class="qform" id="qform" novalidate>
+          <div class="qform__head">
+            <h3 class="h3">Or snap a photo. Get a written price.</h3>
+            <p>Three questions and a picture. We usually reply with a price within 15 minutes.</p>
+          </div>
+
+          <fieldset class="seg" id="clientSeg">
+            <legend>This is for</legend>
+            <label><input type="radio" name="client" id="c-home" value="home" checked><span>A home</span></label>
+            <label><input type="radio" name="client" id="c-building" value="building"><span>A building</span></label>
+            <label><input type="radio" name="client" id="c-industrial" value="industrial"><span>A plant</span></label>
+          </fieldset>
+
+          <div class="field">
+            <label for="q-job">What's wrong?</label>
+            <select id="q-job" name="job"></select>
+          </div>
+
+          <div class="field">
+            <label for="q-where">Neighborhood or street</label>
+            <input id="q-where" name="where" type="text" list="townList" autocomplete="address-level2" placeholder="e.g. Larkhill" required>
+            <datalist id="townList"></datalist>
+            <p class="field__hint" id="whereHint" aria-live="polite">We'll check it against our map.</p>
+          </div>
+
+          <fieldset class="pills">
+            <legend>How soon?</legend>
+            <label><input type="radio" name="urgency" id="u-now" value="Right now" checked><span>Right now</span></label>
+            <label><input type="radio" name="urgency" id="u-today" value="Today"><span>Today</span></label>
+            <label><input type="radio" name="urgency" id="u-week" value="This week"><span>This week</span></label>
+            <label><input type="radio" name="urgency" id="u-quote" value="Just a price"><span>Just a price</span></label>
+          </fieldset>
+
+          <div class="field">
+            <span class="field__label" id="photoLabel">Photos of the problem</span>
+            <label class="drop" id="drop" for="q-photo">
+              <input id="q-photo" name="photo" type="file" accept="image/*" multiple aria-labelledby="photoLabel">
+              <svg aria-hidden="true"><use href="#i-camera"/></svg>
+              <span><b>Tap to add photos</b> or drop them here</span>
+              <small>Up to 4. A wide shot and a close-up work best.</small>
+            </label>
+            <div class="thumbs" id="thumbs"></div>
+          </div>
+
+          <div class="field">
+            <label for="q-desc">Tell us what you see</label>
+            <textarea id="q-desc" name="desc" rows="3" placeholder="Water coming from under the kitchen sink, cabinet floor is soaked."></textarea>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="q-name">Your name</label>
+              <input id="q-name" name="name" type="text" autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="q-phone">Phone for the price</label>
+              <input id="q-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+            </div>
+          </div>
+
+          <p class="form-error" id="formError" role="alert" hidden></p>
+          <button type="submit" class="btn btn--tomato btn--lg btn--block">Send for a written price</button>
+        </form>
+
+        <div class="receipt" id="receipt" hidden tabindex="-1">
+          <div class="receipt__head"><span>Quote request</span><span class="tnum" id="rcNo">BT-0000</span></div>
+          <p class="receipt__big">Ticket printed.</p>
+          <dl id="rcRows"></dl>
+          <p class="receipt__note">This is a demo site, so nothing was sent. On the live site, a plumber would text a written price to your phone.</p>
+          <button type="button" class="btn btn--paper" id="rcAgain">Start another request</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot" id="foot" data-seam="7">
+  <div class="wrap foot__in">
+    <p class="joint-tag joint-tag--light"><span class="joint-tag__n">07</span>End of the line</p>
+    <div class="faucet" id="faucet" aria-hidden="true">
+      <svg class="faucet__art" viewBox="0 0 260 170">
+        <!-- inlet pipe stub -->
+        <rect x="196" y="58" width="64" height="26" fill="#E2A72E" stroke="#141414" stroke-width="3.5"/>
+        <rect x="190" y="50" width="16" height="42" rx="3" fill="#C68B1C" stroke="#141414" stroke-width="3.5"/>
+        <!-- body -->
+        <path d="M120 40h70v62h-70z" fill="#E2A72E" stroke="#141414" stroke-width="3.5"/>
+        <path d="M128 48h10v46" stroke="#F7D27C" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <!-- spout -->
+        <path d="M120 62H54c-20 0-34 14-34 34v24h28V98c0-6 4-10 10-10h62z" fill="#E2A72E" stroke="#141414" stroke-width="3.5" stroke-linejoin="round"/>
+        <rect x="14" y="118" width="40" height="14" rx="3" fill="#C68B1C" stroke="#141414" stroke-width="3.5"/>
+        <!-- lever -->
+        <g class="faucet__lever">
+          <rect x="146" y="26" width="18" height="18" fill="#141414"/>
+          <path d="M152 30h92c6 0 10 4 10 10s-4 10-10 10h-92z" fill="#FF5A36" stroke="#141414" stroke-width="3.5"/>
+          <circle cx="155" cy="36" r="9" fill="#E2A72E" stroke="#141414" stroke-width="3.5"/>
+        </g>
+      </svg>
+      <span class="faucet__in" id="faucetInlet"></span>
+      <span class="stream"><span class="stream__core"></span></span>
+      <span class="splash"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    </div>
+    <p class="foot__name" id="footName"><span>Brass</span> <span>Tacks</span></p>
+    <div class="foot__cols">
+      <div>
+        <h3>Call or text</h3>
+        <p><a href="tel:+15555550142" class="tnum">(555) 555-0142</a><br>24 hours, every day</p>
+      </div>
+      <div>
+        <h3>The shop</h3>
+        <p>40 Foundry Row<br>Kettle Bay</p>
+      </div>
+      <div>
+        <h3>Licensed &amp; insured</h3>
+        <p class="tnum">Master plumber MP-20417<br>Gas fitting GF-08832</p>
+      </div>
+      <div>
+        <h3>Jump to</h3>
+        <p><a href="#prices">Prices</a> · <a href="#area">Area</a> · <a href="#reviews">Reviews</a> · <a href="#quote">Get a price</a></p>
+      </div>
+    </div>
+    <p class="foot__fine">© 2026 Brass Tacks Plumbing Co. This is a fictional business made for a website design. The name, phone number, prices, licenses and reviews are invented.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<!-- BODY-END -->
+</body>
+</html>
