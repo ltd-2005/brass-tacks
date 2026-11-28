@@ -27,13 +27,15 @@
   function rounded(pts, radius, sampleStep = 6) {
     const P = [];
     for (const p of pts) { const l = P[P.length - 1]; if (!l || Math.hypot(p[0] - l[0], p[1] - l[1]) > .5) P.push(p); }
-    const lens = [0], xs = [P[0][0]], ys = [P[0][1]], corners = [];
+    const lens = [0], xs = [P[0][0]], ys = [P[0][1]], corners = [], segs = [];
+    const f1 = (v) => v.toFixed(1);
     let d = `M${P[0][0].toFixed(1)} ${P[0][1].toFixed(1)}`;
     let cur = P[0].slice(), acc = 0;
     const pushLine = (to) => {
       const len = Math.hypot(to[0] - cur[0], to[1] - cur[1]);
       const n = Math.max(1, Math.ceil(len / sampleStep));
       for (let i = 1; i <= n; i++) { const t = i / n; xs.push(cur[0] + (to[0] - cur[0]) * t); ys.push(cur[1] + (to[1] - cur[1]) * t); lens.push(acc + len * t); }
+      if (len > .5) segs.push({ d: `M${f1(cur[0])} ${f1(cur[1])} L${f1(to[0])} ${f1(to[1])}`, L0: acc, len, y0: Math.min(cur[1], to[1]), y1: Math.max(cur[1], to[1]) });
       acc += len; d += ` L${to[0].toFixed(1)} ${to[1].toFixed(1)}`; cur = to.slice();
     };
     const pushQuad = (c, to) => {
@@ -46,6 +48,7 @@
       }
       for (let i = 0; i < n; i++) { xs.push(sx[i]); ys.push(sy[i]); lens.push(acc + sl[i]); }
       corners.push(acc + sub / 2);
+      segs.push({ d: `M${f1(cur[0])} ${f1(cur[1])} Q${f1(c[0])} ${f1(c[1])} ${f1(to[0])} ${f1(to[1])}`, L0: acc, len: sub, y0: Math.min(cur[1], c[1], to[1]), y1: Math.max(cur[1], c[1], to[1]) });
       acc += sub; d += ` Q${c[0].toFixed(1)} ${c[1].toFixed(1)} ${to[0].toFixed(1)} ${to[1].toFixed(1)}`; cur = to.slice();
     };
     for (let i = 1; i < P.length - 1; i++) {
@@ -57,7 +60,7 @@
       pushLine(p1); pushQuad(b, p2);
     }
     pushLine(P[P.length - 1]);
-    return { d, lens, xs, ys, corners, total: acc, pts: P };
+    return { d, lens, xs, ys, corners, segs, total: acc, pts: P };
   }
 
   // filled in by the Daybook scrolling module further down
@@ -93,10 +96,10 @@
       crew.textContent = (night ? 5 : 9) + ' vans';
       eta.textContent = ((night ? 34 : 26) + wobble) + ' min';
     };
-    tick(); setInterval(tick, 1000);
+    tick(); setInterval(() => { if (!document.hidden) tick(); }, 1000);
 
     const items = $$('#stCycle .st'); let i = 0;
-    setInterval(() => { items[i].classList.remove('is-on'); i = (i + 1) % items.length; items[i].classList.add('is-on'); }, 3200);
+    setInterval(() => { if (document.hidden || !items.length) return; items[i].classList.remove('is-on'); i = (i + 1) % items.length; items[i].classList.add('is-on'); }, 3200);
   });
 
   /* ---------- live dispatch board ---------- */
@@ -141,7 +144,12 @@
         const nr = { el: li, van, stage: 0, eta: rint(9, 28) };
         setSt(nr, false);
         const finish = () => { old.el.remove(); };
-        if (calm) finish(); else { old.el.classList.add('is-out'); setTimeout(finish, 430); }
+        if (calm) finish();
+        else {
+          // take the leaving row out of the flow so the board keeps its height while it fades
+          old.el.style.top = old.el.offsetTop + 'px';
+          old.el.classList.add('is-out'); setTimeout(finish, 430);
+        }
         rows.splice(rows.indexOf(old), 1); rows.unshift(nr);
         list.insertBefore(li, list.firstChild);
         setTimeout(() => li.classList.remove('is-new'), 1600);
@@ -626,9 +634,20 @@
       const hi = small ? 3.2 : 5.2;
       mk('path', { class: 'p-hi', d: R.d, 'stroke-width': small ? 1.2 : 2, transform: `translate(${-hi} ${-hi})`, opacity: .9 }, g);
       mk('path', { class: 'p-water', d: R.d, 'stroke-width': ch }, g);
-      const spark = mk('path', { class: 'p-spark', d: R.d, 'stroke-width': ch * .38, 'stroke-dasharray': '3 27' }, g);
-      if (calm) spark.style.display = 'none';
-      const empty = mk('path', { class: 'p-empty', d: R.d, 'stroke-width': ch + .6 }, g);
+      // The sparkle and the "still empty" overlay change all the time. As one page-long path,
+      // every change repainted a strip as tall as the whole page. In short pieces, a change
+      // repaints only its own piece, and pieces off screen don't animate at all.
+      const sg = mk('g', {}, g), eg = mk('g', {}, g);
+      const pieces = R.segs.map((sgm) => {
+        let spark = null;
+        if (!calm) {
+          spark = mk('path', { class: 'p-spark', d: sgm.d, 'stroke-width': ch * .38, 'stroke-dasharray': '3 27' }, sg);
+          // keep the dash rhythm continuous from one piece to the next
+          spark.style.animationDelay = (((sgm.L0 % 30) / 30) * .7 - .7).toFixed(3) + 's';
+        }
+        const empty = mk('path', { class: 'p-empty', d: sgm.d, 'stroke-width': ch + .6 }, eg);
+        return { ...sgm, spark, empty, run: false, dash: '' };
+      });
 
       // couplings along the long vertical runs
       const cg = mk('g', {}, svg);
@@ -652,10 +671,10 @@
         if (small) t.style.fontSize = '9px';
         return { g: gj, sec: s.el, len: R.corners[cornerIdx] != null ? R.corners[cornerIdx] : R.total, on: false };
       });
-      const front = mk('circle', { class: 'p-front', r: small ? 4.5 : 7, cx: -50, cy: -50, opacity: 0 }, svg);
+      const front = mk('circle', { class: 'p-front', r: small ? 4.5 : 7, cx: 0, cy: 0, opacity: 0 }, svg);
 
       const old = S;
-      S = { R, L: R.total, empty, front, joints, f: old ? Math.min(old.f, R.total) : 0, firstRun: R.corners[0] || 0 };
+      S = { R, L: R.total, pieces, front, joints, f: old ? Math.min(old.f, R.total) : 0, firstRun: R.corners[0] || 0, frontOn: null, pour: null, view: '' };
       if (old) { S.f = old.f; }
       prime = prime ? S.firstRun + 140 : 0;
       paint(S.f);
@@ -680,24 +699,47 @@
 
     function paint(f) {
       const L = S.L, fl = clamp(f, 0, L);
-      S.empty.setAttribute('stroke-dasharray', `0 ${fl.toFixed(1)} ${(L - fl + 4).toFixed(1)} ${L + 20}`);
-      if (fl > 1 && fl < L - 2) { const p = pointAt(fl); S.front.setAttribute('cx', p[0].toFixed(1)); S.front.setAttribute('cy', p[1].toFixed(1)); S.front.setAttribute('opacity', 1); }
-      else S.front.setAttribute('opacity', 0);
+      // only the piece the water is filling right now gets a new dash; the rest keep theirs
+      for (const pc of S.pieces) {
+        const local = clamp(fl - pc.L0, 0, pc.len);
+        const dash = local >= pc.len - .05 ? 'full' : local <= .05 ? 'none' : `0 ${local.toFixed(1)} ${(pc.len - local + 4).toFixed(1)} ${(pc.len + 20).toFixed(1)}`;
+        if (dash === pc.dash) continue;
+        pc.dash = dash;
+        if (dash === 'full') pc.empty.style.visibility = 'hidden';
+        else { pc.empty.style.visibility = ''; if (dash === 'none') pc.empty.removeAttribute('stroke-dasharray'); else pc.empty.setAttribute('stroke-dasharray', dash); }
+      }
+      // the water front is a small circle moved with a transform: no geometry to rebuild
+      const on = fl > 1 && fl < L - 2;
+      if (on) { const p = pointAt(fl); S.front.setAttribute('transform', `translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})`); }
+      if (on !== S.frontOn) { S.frontOn = on; S.front.setAttribute('opacity', on ? 1 : 0); }
       S.joints.forEach((j) => {
-        const on = fl >= j.len - 2;
-        if (on !== j.on) { j.on = on; j.g.classList.toggle('lit', on); j.sec.classList.toggle('is-lit', on); }
+        const lit = fl >= j.len - 2;
+        if (lit !== j.on) { j.on = lit; j.g.classList.toggle('lit', lit); j.sec.classList.toggle('is-lit', lit); }
       });
-      foot.classList.toggle('pour', fl >= L - 3);
+      const pour = fl >= L - 3;
+      if (pour !== S.pour) { S.pour = pour; foot.classList.toggle('pour', pour); }
+    }
+
+    // sparkle only runs on the pieces near the screen
+    function sparkView() {
+      if (!S || calm) return;
+      const top = scrollY - 400, bot = scrollY + innerHeight + 400;
+      const key = Math.round(top / 100) + ':' + Math.round(bot / 100);
+      if (key === S.view) return; S.view = key;
+      for (const pc of S.pieces) {
+        const run = pc.y1 >= top && pc.y0 <= bot;
+        if (run !== pc.run && pc.spark) { pc.run = run; pc.spark.classList.toggle('run', run); }
+      }
     }
 
     function target() {
-      const br = document.body.getBoundingClientRect();
       if (innerHeight + scrollY >= root.scrollHeight - 6) return S.L;
-      return Math.max(lenAtY(-br.top + innerHeight * .64), prime);
+      return Math.max(lenAtY(scrollY + innerHeight * .64), prime);
     }
 
     function step(t) {
       raf = 0; if (!S) return;
+      sparkView();
       const goal = target();
       if (calm) { S.f = goal; paint(S.f); last = 0; return; }
       const dt = last ? Math.min(64, t - last) : 16.7; last = t;
@@ -709,17 +751,26 @@
     }
     const kick = () => { if (S && !raf) raf = requestAnimationFrame(step); };
 
-    let tmr = 0;
-    const rebuild = () => { clearTimeout(tmr); tmr = setTimeout(() => { safe('pipe-build', build); kick(); }, 120); };
+    let tmr = 0, lastSize = '';
+    const rebuild = () => {
+      clearTimeout(tmr);
+      tmr = setTimeout(() => {
+        const size = root.clientWidth + 'x' + document.body.offsetHeight;
+        if (size === lastSize) return;
+        lastSize = size; safe('pipe-build', build); if (S) S.view = ''; kick();
+      }, 120);
+    };
 
     return {
       init() {
         safe('pipe-build', build);
+        lastSize = root.clientWidth + 'x' + document.body.offsetHeight;
         addEventListener('scroll', kick, { passive: true });
         addEventListener('resize', rebuild);
         if ('ResizeObserver' in window) new ResizeObserver(rebuild).observe(document.body);
-        if (document.fonts && document.fonts.ready) document.fonts.ready.then(rebuild);
-        addEventListener('load', rebuild);
+        const force = () => { lastSize = ''; rebuild(); };
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(force);
+        addEventListener('load', force);
         // prime the pipe: water rushes out of the phone number once the intro settles
         setTimeout(() => { if (S) { prime = S.firstRun + 140; kick(); } }, calm ? 0 : 1700);
         kick();
@@ -760,6 +811,15 @@
     addEventListener('load', later);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
     if ('ResizeObserver' in window) new ResizeObserver(later).observe($('#foot'));
+  });
+
+  /* ---------- pause looping animations that are off screen ---------- */
+  safe('offscreen', () => {
+    if (!('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-off', !e.isIntersecting)), { rootMargin: '200px 0px' });
+    $$('.hero, .tape, .sec, .foot').forEach((el) => io.observe(el));
+    // and when the tab is hidden, nothing needs to tick
+    document.addEventListener('visibilitychange', () => root.classList.toggle('is-hidden', document.hidden));
   });
 
   /* ---------- Daybook scrolling: smooth wheel, section jumps, scroll spy ----------
@@ -850,14 +910,20 @@
 
     /* -- scroll spy: nav highlight and the address follow the section on screen -- */
     let sraf = 0, hash = location.hash.replace(/^#/, '');
+    let tops = null, barH = 0, docH = 0;
+    const measure = () => {
+      barH = topbar(); docH = root.scrollHeight;
+      tops = NAV.map((n) => { const el = document.getElementById(n); return el ? el.getBoundingClientRect().top + scrollY : Infinity; });
+    };
+    const remeasure = () => { tops = null; };
     function spyNow() {
       sraf = 0;
       if (jumping) return;
-      const top = topbar();
-      const line = top + (innerHeight - top) * 0.35;
-      const atEnd = scrollY + innerHeight >= root.scrollHeight - 2;
+      if (!tops) measure();
+      const line = scrollY + barH + (innerHeight - barH) * 0.35;
+      const atEnd = scrollY + innerHeight >= docH - 2;
       let id = NAV[0];
-      for (const n of NAV) { const el = document.getElementById(n); if (el && el.getBoundingClientRect().top <= line) id = n; }
+      NAV.forEach((n, i) => { if (tops[i] <= line) id = n; });
       if (scrollY < 4) id = NAV[0];
       else if (atEnd) id = NAV[NAV.length - 1];
       setActive(id);
@@ -869,9 +935,11 @@
     }
     const spy = () => { if (!sraf) sraf = requestAnimationFrame(spyNow); };
     addEventListener('scroll', spy, { passive: true });
-    addEventListener('resize', spy);
+    addEventListener('resize', () => { remeasure(); spy(); });
     addEventListener('bt:jumped', spy);
-    if ('ResizeObserver' in window) new ResizeObserver(spy).observe(document.body);
+    addEventListener('load', () => { remeasure(); spy(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { remeasure(); spy(); });
+    if ('ResizeObserver' in window) new ResizeObserver(() => { remeasure(); spy(); }).observe(document.body);
 
     /* -- any link to a section glides there instead of jumping -- */
     document.addEventListener('click', (e) => {
@@ -898,7 +966,7 @@
     const isNotch = (e) => e.deltaMode !== 0 || (Math.abs(e.deltaY) >= 40 && Number.isInteger(e.deltaY) && e.deltaX === 0);
     const canScroll = (el, dir) => {
       if (el === page()) {
-        if (getComputedStyle(root).overflowY === 'hidden' || getComputedStyle(document.body).overflowY === 'hidden') return false;
+        if (root.style.overflow === 'hidden' || document.body.style.overflow === 'hidden') return false;
       } else {
         const oy = getComputedStyle(el).overflowY;
         if (oy !== 'auto' && oy !== 'scroll' && oy !== 'overlay') return false;

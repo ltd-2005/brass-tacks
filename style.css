@@ -275,7 +275,7 @@ html.js .line:not(.is-open) { overflow: hidden; }
 .st-site { background: var(--lime); }
 .st-done { background: var(--aqua); }
 .brow.is-new { animation: rowIn .7s var(--ease-out); background: rgba(201, 240, 74, .14); }
-.brow.is-out { animation: rowOut .45s ease-in forwards; }
+.brow.is-out { position: absolute; left: 0; right: 0; animation: rowOut .45s ease-in forwards; pointer-events: none; }
 .brow__st.flip { animation: flip .5s var(--ease-out); }
 @keyframes rowIn { from { opacity: 0; transform: translateY(-16px) rotateX(70deg); } to { opacity: 1; transform: none; } }
 @keyframes rowOut { to { opacity: 0; transform: translateX(30px); } }
@@ -856,13 +856,14 @@ fieldset legend { padding: 0; margin-bottom: 10px; }
 .foot__fine { margin-top: 36px; font-size: 13px; color: rgba(255, 246, 234, .65); max-width: 70ch; }
 
 /* ---------- the pipe ---------- */
-.pipe { position: absolute; left: 0; top: 0; z-index: 30; pointer-events: none; overflow: visible; }
+.pipe { position: absolute; left: 0; top: 0; z-index: 30; pointer-events: none; overflow: visible; will-change: transform; }
 .pipe path { fill: none; stroke-linecap: butt; stroke-linejoin: round; }
 .p-out { stroke: var(--ink); }
 .p-body { stroke: var(--brass); }
 .p-hi { stroke: var(--brass-hi); }
 .p-water { stroke: var(--aqua); }
-.p-spark { stroke: #E9FEFF; stroke-linecap: round !important; animation: spark .7s linear infinite; }
+.p-spark { stroke: #E9FEFF; stroke-linecap: round !important; animation: spark .7s linear infinite; animation-play-state: paused; }
+.p-spark.run { animation-play-state: running; }
 .p-empty { stroke: #6B4708; }
 @keyframes spark { to { stroke-dashoffset: -30; } }
 .p-coup { fill: var(--brass-lo); stroke: var(--ink); stroke-width: 3; }
@@ -874,6 +875,10 @@ fieldset legend { padding: 0; margin-bottom: 10px; }
 .jt.lit { animation: jtPop .6s var(--ease-spring); }
 @keyframes jtPop { 0% { transform: scale(1); } 40% { transform: scale(1.45); } 100% { transform: scale(1); } }
 .p-front { fill: var(--aqua); stroke: var(--ink); stroke-width: 2.5; transition: opacity .3s; }
+
+/* off screen or hidden tab: looping animations wait instead of repainting nobody's view */
+.is-off, .is-off *, .is-off *::before, .is-off *::after,
+.is-hidden *, .is-hidden *::before, .is-hidden *::after { animation-play-state: paused !important; }
 
 /* intro sequence */
 html.js .hero [data-intro] { animation: introUp .9s var(--ease-out) both; }
